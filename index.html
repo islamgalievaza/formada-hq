@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пульт Formada</title>
+<style>
+/* Пульт Formada v2.1 — строгий ЦУП: белый фон, чёрный текст, синий — ссылки и графики, красный — тревоги и важное. */
+:root{--bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--line:#e3e6ea;--ink:#111418;--mut:#5f6670;--lime:#1a56db;--acc:#1a56db;--red:#d92d20;--amber:#b54708;--green:#067647;
+--ig:#e1306c;--yt:#d92d20;--tg:#229ed9;--fb:#1877f2;--th:#111418;--s1:#1a56db;--s2:#16a34a;--s3:#f59e0b;--s4:#e1306c;--s5:#7c3aed;--s6:#9aa1ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{margin:0;line-height:1.15;font-weight:700}
+h1{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+h3{font-size:13px;color:var(--mut);font-weight:800;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);z-index:20}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0 10px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;white-space:nowrap}
+.logo i{width:28px;height:28px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal}
+.upd{color:var(--mut);font-size:13px;text-align:right}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--mut);font-weight:800;font-size:14px;padding:8px 13px;border-radius:10px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+nav a.on{background:var(--ink);color:#fff}
+nav a .b{background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px}
+nav a.on .b{background:#fff;color:var(--red)}
+main{padding:22px 0 60px}
+.page{display:none}.page.on{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lead{color:var(--mut);margin:0 0 18px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:block;color:inherit}
+a.tile:hover{border-color:var(--lime);text-decoration:none}
+.tile .k{font-size:13px;color:var(--mut);font-weight:600}
+.tile .big{font-size:clamp(26px,3.2vw,36px);color:var(--ink);margin:6px 0 2px}
+.d{font-size:13px;font-weight:800}.up{color:var(--green)}.dn{color:var(--red)}.z{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fig{position:relative;height:240px;touch-action:pan-y}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .hl{fill:color-mix(in srgb,var(--lime) 10%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;max-width:300px;box-shadow:0 6px 24px #0002;display:none}
+#tip b{font-size:13px}#tip .tr{display:flex;justify-content:space-between;gap:14px}#tip .tr span:first-child{color:var(--mut)}
+#tip .t2{color:var(--mut);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.plat .big{font-size:28px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;font-weight:800;white-space:nowrap}th[data-k]{cursor:pointer;user-select:none}th[data-k]:hover{color:var(--ink)}th.sorted{color:var(--lime)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--panel2)}
+.scroll{overflow-x:auto}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:start}
+.rows .r:last-child{border:0}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:9px;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.pill.ok{background:#dcfae6;color:var(--green)}.pill.warn{background:#fef0c7;color:var(--amber)}.pill.bad{background:#fee4e2;color:var(--red)}
+.more{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px;width:100%}
+.more:hover{border-color:var(--lime);color:var(--lime)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:36px}
+.seg button.on{border-color:var(--lime);color:var(--lime)}
+.grid-week{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+.grid-week div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.grid-week .h{background:none;border:0;color:var(--mut);font-weight:800;padding:4px}
+.grid-week .today{border-color:var(--lime);color:var(--lime)}
+.note{color:var(--mut);font-size:13px;margin-top:8px}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:16px;padding:20px;font-size:17px;line-height:1.45}
+.verdict small{display:block;color:var(--mut);font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.li:last-child{border:0}
+.li .m{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:12px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px}
+.act .p{grid-row:span 2;font-weight:800;font-size:12px;border-radius:8px;padding:6px 9px;height:fit-content}
+.act .w{color:var(--mut);font-size:13px}
+.act.done{opacity:.8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.need{border-left:4px solid var(--red)}.card .t{font-weight:800}.card .meta{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.card .body{font-size:14px;background:var(--panel2);border-radius:10px;padding:10px 12px;margin:8px 0;max-height:220px;overflow:auto;white-space:normal}
+.card .cm{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:8px;margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--ink)}.btn.ok{background:var(--green);border-color:var(--green);color:#fff}.btn.no{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:80px;margin-top:8px;resize:vertical}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;font-size:14px}
+.st{font-size:12px;font-weight:800;padding:2px 8px;border-radius:9px;white-space:nowrap}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+#gate form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:14px}
+#gate input[type=password]{font:16px inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#gate button{font-weight:800;font-size:16px;padding:12px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer;min-height:44px}
+#gate label{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#app{display:none}
+.tsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.tsum .tile{cursor:pointer;border-top:4px solid var(--c,var(--line))}.tsum .tile.on{border-color:var(--ink);border-top-color:var(--c)}
+.dayline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-weight:800}
+.dayline .pill{font-size:13px;padding:4px 10px}
+.tt td small{display:block;color:var(--mut);font-size:12px}
+.tt td a{word-break:break-word}
+.pth{display:block;color:var(--mut);font-size:12px;word-break:break-all}
+.why{font-size:13px;color:var(--mut);background:var(--panel2);border-radius:10px;padding:10px 12px;margin-top:10px}
+@media(max-width:900px){.grid2,.grid3,.grid2e{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board,.plat{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .big{font-size:26px}.plat .big{font-size:24px}
+  table{font-size:13px}.grid-week{font-size:12px}.upd{font-size:11px}.top{padding:10px 0 6px}.verdict{font-size:15px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div id="gate"><form id="f" autocomplete="on">
+  <div class="logo"><i>F</i>Пульт Formada</div>
+  <div class="note" style="margin:0">Закрытая страница. Цифры зашифрованы — введи пароль.</div>
+  <input type="text" name="username" value="formada" autocomplete="username" hidden>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Пароль" required>
+  <label><input id="rem" type="checkbox" checked> Запомнить на этом устройстве</label>
+  <button id="go">Открыть</button>
+  <div id="msg" class="note" role="status"></div>
+</form></div>
+
+<div id="app">
+<header><div class="wrap">
+  <div class="top"><div class="logo"><i>F</i>Пульт Formada</div><div class="upd" id="upd"></div></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap">
+  <section class="page" id="p-board">
+    <h1>Табло</h1><p class="lead">Главное за неделю. Нажми на плитку — откроется раздел.</p>
+    <div class="board" id="board"></div>
+    <div class="grid2"><div class="panel"><h3>Мнение аналитика</h3><div id="boardVerdict"></div><a href="#analytics" class="note" style="display:inline-block">Что делать — в «Аналитике» →</a></div>
+      <div class="panel"><h3>Ждёт твоего «ОК»</h3><div class="rows" id="boardWait"></div></div></div>
+  </section>
+
+  <section class="page" id="p-social">
+    <h1>Соцсети</h1><p class="lead">Подписчики и просмотры роликов. Наведи на график — покажу, что было в этот день.</p>
+    <div class="plat" id="plat"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Подписчики по дням</h3><div class="fig" id="figFol"></div><div class="legend" id="folLeg"></div></div>
+      <div class="panel"><h3>Просмотры роликов, 14 дней</h3><div class="fig" id="figViews"></div><div class="legend" id="viewsLeg"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-site">
+    <h1>Сайт formada.uz</h1><p class="lead">Яндекс Метрика. Наведи на столбик — покажу, откуда пришли люди в этот день.</p>
+    <div class="board" id="siteBoard"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Визиты по дням и источникам, 30 дней</h3><div class="fig" id="figSite"></div><div class="legend" id="siteLeg"></div></div>
+      <div class="panel"><h3>Откуда приходят, 7 дней</h3><div class="rows" id="src"></div></div>
+    </div>
+    <div class="grid2e">
+      <div class="panel"><h3>Страницы входа, 7 дней</h3><div class="rows" id="pages"></div></div>
+      <div class="panel"><h3>Что ищут в поиске, 30 дней</h3><div class="rows" id="phr"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-traffic">
+    <h1>Откуда заходят</h1><p class="lead">Органика сайта formada.uz: поисковики, прямые заходы, соцсети и ссылки. Нажми на день в графике — всё ниже покажется за этот день.</p>
+    <div class="seg" id="trPer"></div>
+    <div class="tsum" id="trSum"></div>
+    <div class="dayline" id="trDay"></div>
+    <div class="panel" style="margin-top:14px"><h3>Органика по дням</h3><div class="fig" id="figTr"></div><div class="legend" id="trLeg"></div></div>
+    <h2 style="margin:26px 0 10px;font-size:20px">🔎 Поисковики</h2>
+    <div class="grid2e">
+      <div class="panel"><h3>Какие страницы выходят в поиске</h3><div class="rows" id="trSPages"></div></div>
+      <div class="panel"><h3>По каким запросам находят (Google)</h3><div class="rows" id="trPhr"></div><div id="trPhrWhy"></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h3>Поисковые системы</h3><div class="rows" id="trEng"></div></div>
+    <h2 style="margin:26px 0 10px;font-size:20px">↪️ Прямые заходы</h2>
+    <div class="grid2e">
+      <div class="panel"><h3>Куда заходят напрямую</h3><div class="rows" id="trDPages"></div></div>
+      <div class="panel"><h3>Чем открывают (30 дней)</h3><div class="rows" id="trDBr"></div><div class="why">Прямой заход — человек открыл ссылку без адреса источника: набрал formada.uz, открыл из закладок, из Telegram, WhatsApp или заметок. Приложения-браузеры (Google, Яндекс, Instagram) подсказывают, откуда он пришёл.</div></div>
+    </div>
+    <h2 style="margin:26px 0 10px;font-size:20px">📱 Соцсети и креативы</h2>
+    <div class="grid2e">
+      <div class="panel"><h3>С каких соцсетей</h3><div class="rows" id="trNet"></div></div>
+      <div class="panel"><h3>Куда ведут из соцсетей</h3><div class="rows" id="trNPages"></div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Из каких постов и креативов (UTM-метки)</h3>
+      <table class="tt"><thead><tr><th>Пост / креатив</th><th>Площадка</th><th>Куда привёл</th><th class="n">Визиты</th></tr></thead><tbody id="trUtm"></tbody></table><div id="trUtmMore"></div>
+      <div class="why" id="trUtmWhy"></div></div>
+    <h2 style="margin:26px 0 10px;font-size:20px">🔗 Ссылки с других сайтов</h2>
+    <div class="panel"><div class="rows" id="trRef"></div></div>
+    <p class="note" style="margin-top:18px">Итоги и график — без роботов. В разбивках по страницам и соцсетям Метрика роботов не отделяет, поэтому там цифры бывают на 1–2 больше.</p>
+    <div class="panel scroll" style="margin-top:10px"><h3>Каждый день</h3>
+      <table><thead><tr><th>День</th><th class="n">Поиск</th><th class="n">Прямые</th><th class="n">Соцсети</th><th class="n">Ссылки</th><th class="n">Мессенджеры</th><th class="n"><b>Органика</b></th><th class="n hide-m">Внутри сайта</th><th class="n hide-m">Роботы</th></tr></thead><tbody id="trDays"></tbody></table><div id="trDaysMore"></div></div>
+  </section>
+
+  <section class="page" id="p-reels">
+    <h1>Ролики и посты</h1><p class="lead">За 30 дней. Нажми на заголовок колонки — отсортирую.</p>
+    <div class="seg" id="reelSeg"></div>
+    <div class="panel scroll"><table><thead><tr><th data-k="time">Когда</th><th>Где</th><th>Что</th><th class="n" data-k="views">Просмотры</th><th class="n hide-m" data-k="reach">Охват</th><th class="n hide-m" data-k="saved">Сохр.</th><th class="n hide-m" data-k="shares">Репост.</th><th class="n" data-k="react">Реакции</th><th class="n" data-k="subs">Подписки</th></tr></thead><tbody id="reels"></tbody></table>
+    <div id="reelsMore"></div></div>
+    <div class="note">Подписки — сколько человек подписались на канал прямо с этого ролика (YouTube, цифра появляется через 2–3 дня). Instagram отдаёт подписки только для постов и каруселей, для Reels — нет, поэтому там «—». Facebook не отдаёт просмотры роликов через API — видны только реакции. Telegram не отдаёт просмотры постов боту.</div>
+  </section>
+
+  <section class="page" id="p-ret">
+    <h1>Удержание</h1><p class="lead" id="retLead">Как досматривают наши ролики и что поправить в следующих.</p>
+    <div class="board" id="retBoard"></div>
+    <div class="panel" style="margin-top:14px;border-left:4px solid var(--red)"><h3>Что улучшаем в следующих роликах</h3><div id="retNext"></div></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Что работает</h3><div id="retWorks"></div></div>
+      <div class="panel"><h3>Что убивает удержание</h3><div id="retKills"></div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Ролики за 60 дней</h3><div class="seg" id="retSeg"></div>
+      <table><thead><tr><th data-k="time">Когда</th><th class="hide-m">Где</th><th>Ролик</th><th class="n" data-k="duration">Длина</th><th class="n" data-k="k3">До 3 с</th><th class="n" data-k="kend">До конца</th><th class="n" data-k="skip">Skip</th><th class="n" data-k="avg">Ср. просмотр</th><th>Главный обрыв</th><th>Кривая</th></tr></thead><tbody id="retT"></tbody></table>
+      <div id="retMore"></div>
+      <div class="note"><b class="up">Зелёный</b> — лучше медианы площадки, <b class="dn">красный</b> — хуже. Skip — доля пролиставших в первые секунды (меньше — лучше). «До 3 с» и «до конца» — доля зрителей на этой секунде (кривая YouTube; у Instagram её в API нет). Наведи на кривую — покажу обрывы и что в этот момент было в ролике.</div>
+      <div class="note" id="retStatus"></div></div>
+  </section>
+
+  <section class="page" id="p-bot">
+    <h1>Бот согласования</h1><p class="lead">То же, что в @check_formada_bot: решаешь здесь — в боте кнопки меняются сами. <button class="btn" id="botRefresh" style="min-height:32px;padding:4px 10px;margin-left:6px">↻ Обновить</button> <span class="note" id="botLive"></span></p>
+    <h3>Ждёт твоего решения</h3><div id="wait"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Одобрено — публикатор выкладывает каждые 15 минут</h3><div class="rows" id="appr"></div></div>
+      <div class="panel"><h3>Вышло за 3 дня</h3><div class="rows" id="pub"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-art">
+    <h1>Статьи на сайте</h1><p class="lead">Сколько выходит и сколько читают (Яндекс Метрика, 30 дней). Наведи на столбик — покажу подробности; нажми — статьи этого дня.</p>
+    <div class="board" id="artBoard"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Новых статей по дням (RU)</h3><div class="fig" id="figArt"></div><div class="note" id="artNote"></div></div>
+      <div class="panel"><h3>Просмотры статей по дням</h3><div class="fig" id="figArtV"></div><div class="note">RU и UZ вместе, только страницы статей.</div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Охват статей — кто сколько прочитали</h3>
+      <div class="seg" id="artSeg"></div>
+      <table><thead><tr><th data-k="date">Вышла</th><th>Статья</th><th class="n" data-k="views">Просмотры</th><th class="n" data-k="users">Люди</th><th class="n hide-m" data-k="entries">Входы</th><th class="n hide-m" data-k="dur">Время</th></tr></thead><tbody id="artT"></tbody></table>
+      <div id="artTMore"></div>
+      <div class="note">Просмотры — сколько раз открыли страницу. Люди — сколько разных человек. Входы — сколько раз человек начал знакомство с сайтом с этой статьи (пришёл из поиска, соцсетей, по ссылке). Время — средняя длина такого визита.</div></div>
+    <div class="panel" style="margin-top:14px"><h3 id="artTitle">Последние</h3><div class="rows" id="arts"></div></div>
+  </section>
+
+  <section class="page" id="p-plan">
+    <h1>План</h1><p class="lead">Сетка роликов на неделю и комментарии у больших аккаунтов.</p>
+    <div class="scroll"><div class="grid-week" id="week"></div></div>
+    <div class="note">3 ролика в день: Instagram, Facebook, YouTube Shorts. Новость дня вытесняет любой слот. Вт, чт, сб — один ролик на узбекском.</div>
+    <div class="grid2e"><div class="panel"><h3>Комментарии у больших аккаунтов, 14 дней</h3><div class="rows" id="comm"></div></div>
+    <div class="panel"><h3>Ошибки сбора данных</h3><div class="rows" id="errs"></div></div></div>
+  </section>
+
+  <section class="page" id="p-cloud">
+    <h1>Облако</h1><p class="lead">Задачи, которые работают сами. Красная цифра на вкладке — сколько из них требуют внимания: задача не запускалась дольше, чем должна.</p>
+    <div id="alerts"></div><h3 style="margin-top:18px">Последний запуск каждой задачи</h3>
+    <div class="panel scroll"><table><thead><tr><th>Задача</th><th>Когда</th><th>Итог</th></tr></thead><tbody id="cloud"></tbody></table></div>
+  </section>
+
+  <section class="page" id="p-analytics">
+    <h1>Аналитика</h1><p class="lead" id="anDate"></p>
+    <div class="verdict" id="anVerdict"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Что работает</h3><div id="anWorks"></div></div>
+      <div class="panel"><h3>Что мешает</h3><div id="anProblems"></div></div>
+    </div>
+    <h3 style="margin-top:22px">Что делаем</h3><p class="note" style="margin-top:-4px">Новое предложение: «Делаем» — облако берётся в течение 30 минут, пишет в бот, что начало и что сделало. «Не надо» — больше не предлагаю.</p><div id="anActions"></div>
+    <div class="panel" style="margin-top:18px"><h3>Своё поручение или гипотеза</h3><textarea id="taskText" placeholder="Например: сделать серию роликов про Хусанова на 5 дней"></textarea><div class="btns"><button class="btn ok" id="taskGo">Отправить в работу</button></div>
+      <div id="tasks" style="margin-top:10px"></div></div>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=x=>typeof x==='number'?x.toLocaleString('ru-RU').replace(/,/g,' '):'—';
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const PL={instagram:['Instagram','--ig'],youtube:['YouTube','--yt'],telegram:['Telegram','--tg'],facebook:['Facebook','--fb'],threads:['Threads','--th']};
+const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const KIND={reel:'🎬',article:'📰',telegram:'✈️',threads:'🧵',site:'🌐',live:'🔴',comments:'💬',engage:'💬',poll:'📊'};
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const SRC={'Internal traffic':'внутри сайта','Search engine traffic':'поисковики','Direct traffic':'прямые заходы','Link traffic':'ссылки с сайтов','Social network traffic':'соцсети','Messenger traffic':'мессенджеры','Recommendation system traffic':'рекомендации','Ad traffic':'реклама','Cached page traffic':'кэш','Saved page traffic':'сохранённые'};
+const SRCCOL=['--s1','--s2','--s3','--s4','--s5','--s6'];
+const PAGES=[['board','Табло'],['social','Соцсети'],['site','Сайт'],['traffic','Откуда заходят'],['reels','Ролики'],['ret','Удержание'],['bot','Бот'],['art','Статьи'],['plan','План'],['cloud','Облако'],['analytics','Аналитика']];
+const dm=s=>s?`${s.slice(8,10)}.${s.slice(5,7)}`:'';
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const since=d=>Date.now()-d*864e5;
+const dayList=k=>[...Array(k)].map((_,i)=>iso(since(k-1-i)));
+
+async function unlock(pw){
+  const [k,d]=await Promise.all([fetch('key.enc.json',{cache:'no-store'}).then(r=>r.json()),fetch('https://pfdiblftrpeqjabuppcw.supabase.co/functions/v1/formada-review?api=pult_data',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('data.enc.json',{cache:'no-store'}).then(r=>r.json()))]);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(k.salt),iterations:k.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(k.iv)},ak,ub(k.ct));
+  const priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,ub(d.wk));
+  const dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(d.iv)},dk,ub(d.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const delta=(a,b)=>{if(typeof a!=='number'||typeof b!=='number')return '<span class="d z">—</span>';const x=a-b;return `<span class="d ${x>0?'up':x<0?'dn':'z'}">${x>0?'+':''}${n(x)}</span>`};
+
+/* подсказка */
+const tip=$('tip');
+function showTip(html,ev){tip.innerHTML=html;tip.style.display='block';const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;
+  if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(x<8)x=8;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+const hideTip=()=>tip.style.display='none';
+addEventListener('scroll',hideTip,{passive:true});
+
+/* график: линии или столбики (в т.ч. стопкой), подсказка по дню, клик по дню */
+function chart(el,series,{bars=false,stack=false,labels=[],tipFn=null,onClick=null}={}){
+  let geo=null,sel=-1;
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const pl=36,pr=8,pt=10,pb=22;const len=Math.max(1,labels.length);
+    const tot=i=>stack?series.reduce((a,s)=>a+(s.v[i]||0),0):Math.max(0,...series.map(s=>s.v[i]||0));
+    const mx=Math.max(1,...labels.map((_,i)=>tot(i)));
+    const bw=(W-pl-pr)/len;const x=i=>bars?pl+(i+.5)*bw:pl+(len===1?(W-pl-pr)/2:i*(W-pl-pr)/(len-1));const y=v=>pt+(H-pt-pb)*(1-v/mx);
+    const hw=bars?bw:Math.max(10,(W-pl-pr)/Math.max(1,len-1));
+    let g=sel>=0?`<rect class="hl" x="${x(sel)-hw/2}" y="${pt}" width="${hw}" height="${H-pt-pb}" rx="4"/>`:'';
+    for(let t=0;t<=3;t++){const v=mx*t/3,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="${col('--line')}"/><text x="${pl-6}" y="${yy+4}" fill="${col('--mut')}" font-size="11" text-anchor="end">${n(Math.round(v))}</text>`}
+    const step=Math.max(1,Math.ceil(len/(W<520?5:9)));labels.forEach((l,i)=>{if((i%step===0&&len-1-i>=step/2)||i===len-1)g+=`<text x="${x(i)}" y="${H-5}" fill="${col('--mut')}" font-size="11" text-anchor="middle">${esc(dm(l))}</text>`});
+    if(bars){labels.forEach((_,i)=>{let acc=0;series.forEach((s,si)=>{const v=s.v[i]||0;if(!v)return;const c=col(s.c);
+        if(stack){const y1=y(acc+v),y0=y(acc);g+=`<rect x="${pl+i*bw+bw*.14}" y="${y1}" width="${bw*.72}" height="${Math.max(0,y0-y1)}" fill="${c}"/>`;acc+=v}
+        else{const w=bw*.72/series.length;g+=`<rect x="${pl+i*bw+bw*.14+si*w}" y="${y(v)}" width="${w}" height="${Math.max(0,H-pb-y(v))}" rx="2" fill="${c}"/>`}})})}
+    else series.forEach(s=>{const c=col(s.c);const pts=s.v.map((v,i)=>typeof v==='number'?`${x(i)},${y(v)}`:null).filter(Boolean);
+      if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      s.v.forEach((v,i)=>{if(typeof v==='number')g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===sel?5:3.5}" fill="${c}"/>`})});
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;geo={pl,pr,W,len,bw};};
+  const idx=ev=>{const r=el.getBoundingClientRect(),px=ev.clientX-r.left;if(!geo)return -1;const {pl,pr,W,len,bw}=geo;
+    const i=bars?Math.floor((px-pl)/bw):Math.round((px-pl)/((W-pl-pr)/Math.max(1,len-1)));return i>=0&&i<len?i:-1};
+  el.onpointermove=ev=>{const i=idx(ev);if(i<0){hideTip();if(sel!==-1){sel=-1;draw()}return}if(i!==sel){sel=i;draw()}if(tipFn)showTip(tipFn(i),ev)};
+  el.onpointerleave=()=>{hideTip();sel=-1;draw()};
+  el.onclick=ev=>{const i=idx(ev);if(i>=0&&onClick)onClick(i)};
+  if(onClick)el.style.cursor='pointer';
+  new ResizeObserver(draw).observe(el);draw();
+}
+const tipRows=(title,rows,extra='')=>`<b>${esc(title)}</b>`+rows.map(([k,v,c])=>`<div class="tr"><span>${c?`<span class="dot" style="background:var(${c})"></span>`:''}${esc(k)}</span><span>${v}</span></div>`).join('')+(extra?`<div class="t2">${extra}</div>`:'');
+
+/* сворачиваемый список */
+function list(el,arr,f,{limit=6,empty='пусто'}={}){
+  if(!arr.length){el.innerHTML=`<div class="note">${empty}</div>`;return}
+  let open=false;const paint=()=>{el.innerHTML=(open?arr:arr.slice(0,limit)).map(f).join('')+(arr.length>limit?`<button class="more">${open?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'');
+    const b=el.querySelector('.more');if(b)b.onclick=()=>{open=!open;paint()}};paint();
+}
+
+/* вкладки */
+function route(){const h=(location.hash||'#board').slice(1);const p=PAGES.some(([k])=>k===h)?h:'board';
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  const cur=document.querySelector('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  scrollTo(0,0);hideTip()}
+addEventListener('hashchange',route);
+
+/* облако: как часто должна работать задача (часов) и что значит её молчание */
+const SCHED=[[/^публикатор/,1.5,'выкладывает одобренное каждые 15 минут (7:00–23:00)'],[/^радар/,2,'ищет новости каждые 30 минут'],[/^комментарии у больших/,26,'раз в день с ноутбука через Chrome: если ноутбук был выключен — не запускалась'],
+  [/^комментарии/,3,'собирает комментарии раз в час'],[/^мониторинг/,8,'ищет события 3 раза в день'],[/^рост/,26,'раз в день — SEO и гиды'],[/^утро/,26,'утренняя пачка заявок раз в день'],[/^вечер/,26,'вечерний итог раз в день'],
+  [/^матч/,0,'работает только в дни партий'],[/^редакция/,26,'черновики статей раз в день']];
+let CLOUD=[],ERRS=[];
+const ackGet=k=>{try{return localStorage.getItem('ack:'+k)}catch(e){return null}};const ackSet=(k,v)=>{try{localStorage.setItem('ack:'+k,v)}catch(e){}};
+function cloudAlerts(){const now=Date.now(),th=+new Date().toLocaleString('en-US',{timeZone:'Asia/Tashkent',hour:'numeric',hour12:false});
+  const out=CLOUD.map(c=>{const sc=SCHED.find(([r])=>r.test(c.task))||[null,26,'обычно раз в день'];const h=(now-Date.parse(c.when.replace(' ','T')+':00+05:00'))/36e5;
+    const limit=sc[1]&&sc[1]<26&&(th<9)?sc[1]+9:sc[1];return {...c,h,limit,about:sc[2],late:limit>0&&h>limit}}).filter(c=>c.late);
+  ERRS.forEach(e=>out.push({task:'сбор данных',when:e,h:0,about:'один из источников цифр не ответил при обновлении пульта',text:e,err:true}));
+  return out.map(a=>({...a,key:(a.err?'err:':'late:')+a.task+'|'+a.when,acked:ackGet((a.err?'err:':'late:')+a.task+'|'+a.when)}))}
+function updateBadges(){const n=cloudAlerts().filter(a=>!a.acked).length;const a=document.querySelector('#nav a[data-p="cloud"]');if(a)a.innerHTML='Облако'+(n?`<span class="b" title="требует внимания">${n}</span>`:'')}
+function renderCloud(){const al=cloudAlerts(),open=al.filter(a=>!a.acked);
+  $('alerts').innerHTML=open.length?open.map(a=>`<div class="card need"><div class="t">${a.err?'⚠️ Ошибка сбора данных':'⏰ «'+esc(a.task)+'» давно не запускалась'}</div>
+    <div class="meta">${a.err?esc(a.text):`последний раз ${esc(dm(a.when.slice(0,10)))} в ${esc(a.when.slice(11))} — ${Math.round(a.h)} ч назад. Должна: ${esc(a.about)}.`}</div>
+    <div class="note">${a.err?'Обычно проходит само при следующем обновлении. Если повторяется — скажи мне.':'Если ты её выключал или ноутбук был закрыт — всё нормально, скрой. Если нет — напиши мне «посмотри облако», разберусь.'}</div>
+    <div class="btns"><button class="btn" data-k="${esc(a.key)}">✓ Понятно, скрыть</button></div></div>`).join(''):'<div class="card"><div class="t">✓ Всё в порядке</div><div class="meta">Все задачи запускались вовремя.</div></div>';
+  $('alerts').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ackSet(b.dataset.k,'1');renderCloud();toast('Скрыто. Появится снова, только если случится новое')});
+  $('cloud').innerHTML=CLOUD.map(c=>{const sc=SCHED.find(([r])=>r.test(c.task));const a=al.find(x=>x.task===c.task&&!x.err);
+    const st=a?(a.acked?'<span class="pill">скрыто</span>':'<span class="pill bad">давно</span>'):'<span class="pill ok">в порядке</span>';
+    return `<tr><td><b>${esc(c.task)}</b><br><span class="note">${esc(sc?sc[2]:'')}</span></td><td class="n">${esc(dm(c.when.slice(0,10)))} ${esc(c.when.slice(11))}<br>${st}</td><td>${esc(c.text)}</td></tr>`}).join('');
+  updateBadges()}
+let HQ={},HYP={},AN_ACTIONS=[],LIVE=null,botTimer=null;
+const STL={todo:['в очереди','warn'],work:['в работе','warn'],done:['сделано','ok'],no:['не надо','bad'],later:['потом','']};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+async function api(name,body){if(!HQ.secret)throw new Error('нет ключа пульта');const r=await fetch(HQ.api+'?api='+name,{method:'POST',headers:{'content-type':'application/json','x-hq-secret':HQ.secret},body:JSON.stringify(body||{})});
+  const j=await r.json().catch(()=>({error:'нет ответа'}));if(!r.ok||j.error)throw new Error(j.error||r.status);return j}
+function safeHtml(h){const src=new DOMParser().parseFromString('<div>'+String(h||'').replace(/\n/g,'<br>')+'</div>','text/html').body.firstChild;const OK=['b','strong','i','em','u','s','a','br','code','blockquote'];
+  const build=n=>{const f=document.createDocumentFragment();n.childNodes.forEach(c=>{if(c.nodeType===3)f.appendChild(document.createTextNode(c.textContent));else if(c.nodeType===1){const t=c.tagName.toLowerCase();
+    if(OK.includes(t)){const e=document.createElement(t);if(t==='a'&&/^https?:\/\//.test(c.getAttribute('href')||'')){e.href=c.getAttribute('href');e.target='_blank';e.rel='noopener'}e.appendChild(build(c));f.appendChild(e)}else f.appendChild(build(c))}});return f};
+  const d=document.createElement('div');d.appendChild(build(src));return d.innerHTML}
+async function refreshBot(){try{const j=await api('hq_list');LIVE=j.drafts;HYP=j.hyp||{};renderBot(LIVE,false);renderActions();$('botLive').textContent='живые данные, '+new Date().toTimeString().slice(0,5)}catch(e){$('botLive').textContent='живой список недоступен ('+e.message+'), показаны данные на время обновления пульта'}}
+function renderBot(B,stale){
+  const wait=B.filter(b=>['sent','needs_edit','edit','changes'].includes(b.status));
+  const li=b=>`<div class="r"><span>${KIND[b.kind]||'•'} ${esc(b.title)}</span><span class="pill">${dm(b.updated_at||b.at)}</span></div>`;
+  $('wait').innerHTML=wait.length?wait.map(b=>{const cm=(b.comments||[]).slice(-2).map(c=>`<div class="cm">${c.mode==='edit'?'✏️':'💬'} ${esc(c.text)}</div>`).join('');
+    const body=b.text_html?`<details><summary class="note" style="cursor:pointer">Показать текст</summary><div class="body">${safeHtml(b.text_html)}</div></details>`:'';
+    return `<div class="card ${b.status==='sent'?'need':''}" data-id="${esc(b.id)}"><div class="t">${KIND[b.kind]||'•'} ${esc(b.title)}</div>
+      <div class="meta">${b.status==='needs_edit'?'<span class="st" style="background:#fef0c7;color:var(--amber)">на правке — жду новую версию</span>':'ждёт решения'} · ${dm(b.updated_at||b.at)}${b.link?` · <a href="${esc(b.link)}" target="_blank" rel="noopener">открыть</a>`:''}${(b.kind==='reel')?' · видео смотри в боте':''}</div>
+      ${body}${cm}
+      ${stale||!HQ.secret?'':`<div class="btns"><button class="btn ok" data-a="ok">✅ ОК, публикуй</button><button class="btn" data-a="edit">✏️ Правка</button><button class="btn" data-a="comment">💬 Комментарий</button><button class="btn no" data-a="no">🚫 Не надо</button></div><div class="form"></div>`}</div>`}).join(''):'<div class="note">ничего не ждёт — всё разобрано</div>';
+  $('wait').querySelectorAll('.card').forEach(c=>c.querySelectorAll('.btn').forEach(btn=>btn.onclick=()=>act(c,btn.dataset.a)));
+  const next=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tashkent'}));const h=t.getHours(),m=t.getMinutes();
+    if(h<7)return '7:05';if(h>=23)return 'завтра в 7:05';const s=[5,20,35,50].find(x=>x>m);return s!=null?`${h}:${String(s).padStart(2,'0')}`:(h+1>=23?'завтра в 7:05':`${h+1}:05`)};
+  list($('appr'),B.filter(b=>b.status==='approved'&&!['comments','engage','live'].includes(b.kind)),b=>`<div class="r"><span>${KIND[b.kind]||'•'} ${esc(b.title)}</span><span class="pill warn">выйдет ~${next()}</span></div>`,{empty:'очередь пуста'});
+  list($('pub'),B.filter(b=>b.status==='published'&&Date.parse(b.updated_at||b.at)>since(3)&&!['comments','engage'].includes(b.kind)),b=>{const L=Object.entries(b.links||{}).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(' · ');return `<div class="r"><span>${KIND[b.kind]||'•'} ${esc(b.title)}${L?'<br><small>'+L+'</small>':''}</span><span class="pill ok">${dm(b.updated_at||b.at)}</span></div>`},{empty:'за 3 дня ничего'});
+  const n=wait.filter(b=>b.status==='sent').length;const a=document.querySelector('#nav a[data-p="bot"]');if(a)a.innerHTML='Бот'+(n?`<span class="b">${n}</span>`:'');
+}
+async function act(card,a){const id=card.dataset.id,title=card.querySelector('.t').textContent.trim();
+  if(a==='edit'||a==='comment'){const f=card.querySelector('.form');f.innerHTML=`<textarea placeholder="${a==='edit'?'Что поправить? Напиши одним сообщением':'Комментарий'}"></textarea><div class="btns"><button class="btn ok">Отправить</button><button class="btn">Отмена</button></div>`;
+    const [send,cancel]=f.querySelectorAll('.btn');f.querySelector('textarea').focus();cancel.onclick=()=>f.innerHTML='';
+    send.onclick=async()=>{const t=f.querySelector('textarea').value.trim();if(!t)return;send.disabled=true;try{await api('hq_act',{id,act:a,text:t});toast(a==='edit'?'Принял, переделываю':'Комментарий записан');refreshBot()}catch(e){toast('Ошибка: '+e.message);send.disabled=false}};return}
+  if(!confirm(a==='ok'?`Опубликовать «${title}»?`:`Не публикуем «${title}»?`))return;
+  card.querySelectorAll('.btn').forEach(b=>b.disabled=true);
+  try{await api('hq_act',{id,act:a});toast(a==='ok'?'Принято — публикую, ссылки придут в бот':'Не публикуем');refreshBot()}catch(e){toast('Ошибка: '+e.message);card.querySelectorAll('.btn').forEach(b=>b.disabled=false)}}
+function hypBadge(h){if(!h)return'';const st=STL[h.status]||STL[h.decision]||['',''];return `<span class="pill ${st[1]}">${st[0]}</span>${h.result?` <span class="note">${esc(h.result)}</span>`:''}`}
+function renderActions(){const PC={1:['#d92d20','#fff','Сейчас'],2:['#fef0c7','#b54708','Скоро'],3:['#f0f2f5','#5f6670','Потом']};
+  if(!$('anActions'))return;
+  const keyOf=a=>a.id||a.what.slice(0,60), seen=new Set(), items=[];
+  AN_ACTIONS.forEach(a=>{const k=keyOf(a);seen.add(k);items.push({k,a,h:HYP[k]})});
+  Object.entries(HYP).forEach(([k,h])=>{if(!seen.has(k)&&h.source!=='azamat'&&h.decision==='go')items.push({k,a:{what:h.what,why:h.why,priority:3},h})});
+  const fresh=items.filter(x=>!x.h||x.h.decision==='later'), work=items.filter(x=>x.h&&x.h.decision==='go'&&x.h.status!=='done'), done=items.filter(x=>x.h&&x.h.status==='done');
+  done.sort((x,y)=>String(y.h.done_at||'').localeCompare(String(x.h.done_at||'')));
+  const card=(x,kind)=>{const [bg,fg,t]=kind==='done'?['#e7f6ec','#067647','✓ Сделано']:kind==='work'?['#fef0c7','#b54708',x.h.status==='work'?'В работе':'Беру в работу']:(PC[x.a.priority]||PC[3]);
+    const res=x.h&&x.h.result?`<span class="w" style="color:var(--ink)">${kind==='done'?'Итог':'Сейчас'}: ${esc(x.h.result)}</span>`:(kind==='work'?'<span class="w">облако возьмётся в течение 30 минут</span>':'');
+    return `<div class="act${kind==='done'?' done':''}" data-k="${esc(x.k)}"><span class="p" style="background:${bg};color:${fg}">${t}</span><b>${esc(x.a.what)}</b>${kind==='new'?`<span class="w">Зачем: ${esc(x.a.why||'')}</span>`:res}
+      ${kind==='new'&&HQ.secret?`<span></span><div class="btns" style="margin-top:6px"><button class="btn ok" data-d="go">✅ Делаем</button><button class="btn no" data-d="no">✕ Не надо</button></div>`:''}</div>`};
+  const sec=(title,arr,kind)=>arr.length?`<h4 style="margin:16px 0 0;font-size:15px">${title} <span class="pill">${arr.length}</span></h4>`+arr.map(x=>card(x,kind)).join(''):'';
+  $('anActions').innerHTML=(sec('Новые предложения',fresh,'new')+sec('В работе',work,'work')+sec('Сделано',done,'done'))||'<div class="note">пока пусто</div>';
+  $('anActions').querySelectorAll('.act').forEach(c=>c.querySelectorAll('.btn').forEach(b=>b.onclick=async()=>{const x=items.find(i=>i.k===c.dataset.k),a=x.a;
+    let note='';if(b.dataset.d==='go'){note=prompt('Комментарий к задаче (можно пусто):','');if(note===null)return}
+    b.disabled=true;try{const j=await api('hq_hyp',{key:c.dataset.k,what:a.what,why:a.why,decision:b.dataset.d,note});HYP[c.dataset.k]=j.item;renderActions();toast(b.dataset.d==='go'?'Беру в работу — облако начнёт в течение 30 минут, напишу в бот':'Больше не предлагаю')}catch(e){toast('Ошибка: '+e.message);b.disabled=false}}));
+  const own=Object.entries(HYP).filter(([k,h])=>h.source==='azamat').sort((a,b)=>String(b[1].at).localeCompare(String(a[1].at)));
+  if($('tasks'))$('tasks').innerHTML=own.map(([k,h])=>`<div class="r" style="display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span>${esc(h.what)}</span><span>${hypBadge(h)} <span class="pill">${dm(h.at)}</span></span></div>`).join('');
+}
+/* удержание: таблица роликов, мини-кривые YouTube, выводы */
+function spark(pts,drops){const W=120,H=34;if(!pts||!pts.length)return '';const mx=Math.max(1,...pts.map(p=>p[1]));
+  const X=x=>2+x*(W-4),Y=y=>H-2-(y/mx)*(H-4);
+  const dr=(drops||[]).slice(0,1).map(d=>`<rect x="${X(d.x0)}" y="0" width="${Math.max(2,X(d.x1)-X(d.x0))}" height="${H}" fill="${col('--red')}" opacity=".15"/>`).join('');
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="кривая удержания">${dr}<line x1="2" x2="${W-2}" y1="${Y(Math.min(1,mx))}" y2="${Y(Math.min(1,mx))}" stroke="${col('--line')}" stroke-dasharray="2 3"/><polyline fill="none" stroke="${col('--yt')}" stroke-width="1.6" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/></svg>`}
+/* вкладка «Откуда заходят» */
+const TR=[['organic','Поиск','--s1'],['direct','Прямые','--s2'],['social','Соцсети','--s4'],['referral','Ссылки','--s3'],['messenger','Мессенджеры','--s5']];
+const TRK=TR.map(t=>t[0]);
+let TRS={per:7,day:null,only:null};
+function renderTraffic(D){
+  const T=D.traffic;const ids=['trSum','figTr','trSPages','trPhr','trEng','trDPages','trDBr','trNet','trNPages','trRef'];
+  if(!T){ids.forEach(i=>$(i).innerHTML='<div class="note">Метрика недоступна в этом запуске</div>');return}
+  const AT={};(D.articles||[]).forEach(a=>AT[`/${a.lang}/zhurnal/${a.slug}/`]=a.title);
+  const PN={'/ru/':'Главная','/uz/':'Главная (UZ)','/ru/poisk/':'Поиск по сайту','/ru/kalkulyator/imt/':'Калькулятор ИМТ','/ru/zallar/':'Залы','/ru/kaloriya/kafe/':'Калории в кафе'};
+  const PFX=[['/zhurnal/','Статья'],['/afisha/','Афиша'],['/kaloriya/kafe/','Калории в кафе'],['/mesto/','Место'],['/lyudi/','Люди'],['/sport/','Спорт'],['/kalkulyator/','Калькулятор']];
+  const human=p=>{const f=PFX.find(([k])=>p.includes(k));if(!f)return '';const rest=p.split(f[0])[1].replace(/\/$/,'').replace(/[-/]+/g,' ').trim();return rest?`${f[1]}: ${rest}`:f[1]};
+  const page=p=>{const t=AT[p]||PN[p]||human(p);return `<a href="https://formada.uz${esc(p)}" target="_blank" rel="noopener">${esc(t||p)}</a>${t?`<small class="pth">${esc(p)}</small>`:''}`};
+  const allDays=dayList(T.days||60);
+  const draw=()=>{
+    const days=allDays.slice(-TRS.per);const inP=d=>TRS.day?d===TRS.day:d>=days[0];
+    const prevDays=allDays.slice(-2*TRS.per,-TRS.per);const inPrev=d=>!TRS.day&&prevDays.includes(d);
+    const sumT=(t,f)=>T.daily.filter(r=>r.t===t&&f(r.d)).reduce((a,r)=>a+r.v,0);
+    $('trPer').innerHTML=[[7,'7 дней'],[14,'14 дней'],[30,'30 дней']].map(([k,t])=>`<button data-k="${k}" class="${TRS.per===k?'on':''}">${t}</button>`).join('');
+    $('trPer').querySelectorAll('button').forEach(b=>b.onclick=()=>{TRS.per=+b.dataset.k;TRS.day=null;draw()});
+    const tot=f=>TRK.reduce((a,t)=>a+sumT(t,f),0);
+    $('trSum').innerHTML=[['all','Органика всего','--ink',tot(inP),tot(inPrev)],...TR.map(([t,nm,c])=>[t,nm,c,sumT(t,inP),sumT(t,inPrev)])]
+      .map(([t,nm,c,v,pv])=>`<div class="tile${TRS.only===t?' on':''}" data-t="${t}" style="--c:var(${c})"><div class="k">${nm}</div><div class="big">${n(v)}</div>${TRS.day?'<span class="d z">за день</span>':pv?delta(v,pv)+' <span class="d z">к прошлым '+TRS.per+' дн.</span>':'<span class="d z">раньше данных нет</span>'}</div>`).join('');
+    $('trSum').querySelectorAll('.tile').forEach(e=>e.onclick=()=>{const t=e.dataset.t;TRS.only=(t==='all'||TRS.only===t)?null:t;draw()});
+    $('trDay').innerHTML=TRS.day?`<span>Показан день ${dm(TRS.day)}</span><button class="btn" id="trReset" style="min-height:32px;padding:4px 10px">× вернуть период</button>`:`<span class="note" style="margin:0">Период: ${dm(days[0])}–${dm(days[days.length-1])}${TRS.only?' · только «'+TR.find(t=>t[0]===TRS.only)[1]+'»':''}</span>`;
+    if(TRS.day)$('trReset').onclick=()=>{TRS.day=null;draw()};
+    const ser=TR.filter(([t])=>!TRS.only||TRS.only===t).map(([t,nm,c])=>({name:nm,c,v:days.map(d=>sumT(t,x=>x===d))}));
+    chart($('figTr'),ser,{bars:true,stack:true,labels:days,
+      tipFn:i=>{const rb=(T.robots.find(r=>r.d===days[i])||{}).v||0;const inn=sumT('internal',x=>x===days[i]);
+        return tipRows(`${dm(days[i])} — органика ${n(ser.reduce((a,s)=>a+s.v[i],0))}`,ser.filter(s=>s.v[i]).map(s=>[s.name,n(s.v[i]),s.c]),`переходы внутри сайта ${n(inn)}${rb?` · роботы ${n(rb)} (не считаем)`:''}<br>нажми — покажу этот день`)},
+      onClick:i=>{TRS.day=TRS.day===days[i]?null:days[i];draw()}});
+    $('trLeg').innerHTML=ser.map(s=>`<span><span class="dot" style="background:var(${s.c})"></span>${esc(s.name)}</span>`).join('');
+    const grp=(rows,key)=>{const m={};rows.forEach(r=>{const k=key(r);(m[k]=m[k]||{k,v:0,rows:[]}).v+=r.v;m[k].rows.push(r)});return Object.values(m).sort((a,b)=>b.v-a.v)};
+    const bar=(v,mx,c)=>`<div class="bar"><i style="width:${v/Math.max(1,mx)*100}%;background:var(${c})"></i></div>`;
+    const row=(l,v,mx,c,sub='')=>`<div style="padding:6px 0;border-bottom:1px dashed var(--line)"><div class="r" style="border:0;padding:0"><span>${l}${sub?`<div class="note" style="margin:2px 0 0">${sub}</div>`:''}</span><b>${n(v)}</b></div>${bar(v,mx,c)}</div>`;
+    const L=T.land.filter(r=>inP(r.d));
+    // поиск
+    const S=T.search.filter(r=>inP(r.d));const sp=grp(S,r=>r.p);const ms=sp[0]?.v;
+    list($('trSPages'),sp,g=>row(page(g.k),g.v,ms,'--s1',[...new Set(g.rows.map(r=>r.e))].join(', ')),{limit:8,empty:'из поисковиков за этот период заходов нет'});
+    const eng=grp(S,r=>r.e);list($('trEng'),eng,g=>row(esc(g.k),g.v,eng[0]?.v,'--s1'),{empty:'нет'});
+    const G=(T.gsc||[]).filter(r=>inP(r.d));
+    if(G.length){const gq=Object.values(G.reduce((m,r)=>{const o=m[r.q]=m[r.q]||{q:r.q,clicks:0,imp:0,pos:[],pages:new Set()};o.clicks+=r.clicks;o.imp+=r.imp;o.pos.push(r.pos);o.pages.add(r.p);return m},{})).sort((a,b)=>b.imp-a.imp||b.clicks-a.clicks);
+      const mi=Math.max(...gq.map(o=>o.imp));
+      list($('trPhr'),gq,o=>row(esc(o.q),o.imp,mi,'--s1',`кликов ${n(o.clicks)} · место ~${(o.pos.reduce((a,b)=>a+b,0)/o.pos.length).toFixed(1)} · ${[...o.pages].slice(0,2).map(p=>esc(AT[p]||p)).join(', ')}`),{limit:12});
+      const gl=(T.gsc||[]).reduce((m,r)=>r.d>m?r.d:m,'');
+      $('trPhrWhy').innerHTML=`<div class="why">Google Search Console: цифра справа — сколько раз нас показали по запросу; ниже — клики и среднее место в выдаче. Google отдаёт данные с задержкой 2–3 дня (последний день: ${dm(gl)}).</div>`}
+    else if(T.gsc&&T.gsc.length){$('trPhr').innerHTML='<div class="note">За эти дни Google ещё не отдал данные — у него задержка 2–3 дня. Выбери период подлиннее.</div>';$('trPhrWhy').innerHTML=''}
+    else{const ph=grp(T.phrases.filter(r=>inP(r.d)),r=>r.q);
+      list($('trPhr'),ph,g=>row(esc(g.k),g.v,ph[0]?.v,'--s1',[...new Set(g.rows.map(r=>AT[r.p]||r.p))].slice(0,2).map(esc).join(', ')),{limit:10,empty:'Запросов пока не видно.'});
+      $('trPhrWhy').innerHTML=T.gsc===null?'<div class="why">Google не передаёт запросы в Метрику — почти весь наш поиск из Google. Чтобы видеть ключевые фразы, показы и место в выдаче, нужно подключить Google Search Console к formada.uz.</div>':''}
+    // прямые
+    const dp=grp(L.filter(r=>r.t==='direct'),r=>r.p);
+    list($('trDPages'),dp,g=>row(page(g.k),g.v,dp[0]?.v,'--s2'),{limit:8,empty:'прямых заходов нет'});
+    const BRN={'Google: mobile app':'приложение Google (Discover/поиск)','Яндекс с Алисой: мобильное приложение':'приложение Яндекса','HeadlessChrome':'роботы'};
+    list($('trDBr'),T.direct_br,r=>row(esc(BRN[r.br]||r.br),r.v,T.direct_br[0]?.v,'--s2'),{limit:6});
+    // соцсети
+    const NETN={Facebook:'Facebook / Instagram (Meta)'};
+    const SO=T.social.filter(r=>inP(r.d));const net=grp(SO,r=>r.n);
+    list($('trNet'),net,g=>row(esc(NETN[g.k]||g.k),g.v,net[0]?.v,'--s4'),{empty:'из соцсетей заходов нет'});
+    const np=grp(SO,r=>r.p);list($('trNPages'),np,g=>row(page(g.k),g.v,np[0]?.v,'--s4',[...new Set(g.rows.map(r=>NETN[r.n]||r.n))].join(', ')),{limit:8,empty:'нет'});
+    const U=grp(T.utm.filter(r=>inP(r.d)),r=>[r.s,r.m,r.c,r.ct,r.p].join('|'));
+    const UN={telegram:'Telegram-канал',instagram:'Instagram',threads:'Threads',youtube:'YouTube',facebook:'Facebook'};
+    const uRows=U.map(g=>{const r=g.rows[0];return `<tr><td><b>${esc(r.c||'—')}</b>${r.ct?`<small>креатив: ${esc(r.ct)}</small>`:''}</td><td>${esc(UN[r.s]||r.s)}</td><td>${page(r.p)}</td><td class="n">${n(g.v)}</td></tr>`});
+    let uOpen=false;const uPaint=()=>{$('trUtm').innerHTML=uRows.length?(uOpen?uRows:uRows.slice(0,8)).join(''):'<tr><td colspan="4" class="note">за этот период переходов по меткам нет</td></tr>';
+      $('trUtmMore').innerHTML=uRows.length>8?`<button class="more">${uOpen?'Свернуть':'Показать все ('+uRows.length+')'}</button>`:'';const b=$('trUtmMore').querySelector('.more');if(b)b.onclick=()=>{uOpen=!uOpen;uPaint()}};uPaint();
+    $('trUtmWhy').innerHTML='Метки стоят в ссылках из Telegram-канала (кампания = id поста), а с 10.12 — из Threads и YouTube (кампания = страница + дата, креатив: shorts или long). В Instagram ссылки в подписях не кликаются, поэтому оттуда люди приходят без метки — их видно как «соцсеть» или «прямые».';
+    const rf=grp(T.ref.filter(r=>inP(r.d)),r=>r.r);list($('trRef'),rf,g=>row(esc(g.k),g.v,rf[0]?.v,'--s3',[...new Set(g.rows.map(r=>AT[r.p]||r.p))].slice(0,3).map(esc).join(', ')),{empty:'С других сайтов заходов пока нет.'});
+    // по дням
+    const dl=(TRS.day?[TRS.day]:days).slice().reverse();
+    const tr=dl.map(d=>{const v=t=>sumT(t,x=>x===d);const o=TRK.reduce((a,t)=>a+v(t),0);const rb=(T.robots.find(r=>r.d===d)||{}).v||0;
+      return `<tr style="cursor:pointer" data-d="${d}"><td>${dm(d)} <span class="note">${DAYS[(new Date(d).getDay()+6)%7]}</span></td>${TRK.map(t=>`<td class="n">${v(t)||'·'}</td>`).join('')}<td class="n"><b>${n(o)}</b></td><td class="n hide-m">${v('internal')||'·'}</td><td class="n hide-m">${rb||'·'}</td></tr>`});
+    let dOpen=false;const dPaint=()=>{$('trDays').innerHTML=(dOpen?tr:tr.slice(0,10)).join('');$('trDays').querySelectorAll('tr').forEach(e=>e.onclick=()=>{TRS.day=e.dataset.d;draw();$('p-traffic').scrollIntoView({behavior:'smooth'})});
+      $('trDaysMore').innerHTML=tr.length>10?`<button class="more">${dOpen?'Свернуть':'Показать все ('+tr.length+')'}</button>`:'';const b=$('trDaysMore').querySelector('.more');if(b)b.onclick=()=>{dOpen=!dOpen;dPaint()}};dPaint();
+  };
+  draw();
+}
+
+function renderRet(R){
+  if(!R){$('retLead').textContent='Данных ещё нет — облако соберёт их при следующем запуске retention.py.';return}
+  const mmss=s=>s==null?'—':`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+  const pc=x=>typeof x==='number'?String(Math.round(x*10)/10).replace('.',',')+'%':'—';
+  const rows=[...(R.instagram||[]).map(r=>({p:'instagram',time:r.time,title:r.title,url:r.url,duration:r.duration,k3:null,kend:null,skip:r.skip_rate,avg:r.avg_view_pct,avgS:r.avg_view_s,reach:r.reach,hook:r.hook,vs:r.vs_median||{}})),
+    ...(R.youtube||[]).map(v=>{const c=v.curve||{},a=v.analytics||{},d=(c.drops||[])[0];return {p:'youtube',fmt:v.format,time:v.time,title:v.title,url:v.url,duration:v.duration,k3:c.kept_3s??null,kend:c.kept_end??null,
+      skip:a.swiped_pct??null,avg:a.avg_view_pct??null,avgS:a.avg_view_s??null,views:v.views,hook:v.hook,curve:c.points,drops:c.drops||[],rises:c.rises||[],drop:d,note:v.curve_note,vs:{}}})];
+  const median=a=>{a=a.filter(x=>typeof x==='number').sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+  const yt=rows.filter(r=>r.p==='youtube');const ym={k3:median(yt.map(r=>r.k3)),kend:median(yt.map(r=>r.kend)),skip:median(yt.map(r=>r.skip)),avg:median(yt.map(r=>r.avg))};
+  yt.forEach(r=>['k3','kend','skip','avg'].forEach(k=>{if(r[k]==null||ym[k]==null||r[k]===ym[k])return;r.vs[k==='skip'?'skip_rate':k==='avg'?'avg_view_pct':k]=(k==='skip'?r[k]<ym[k]:r[k]>ym[k])?'+':'-'}));
+  const cls=(r,k)=>({'+':'up','-':'dn'})[r.vs[k]]||'';
+  const M=R.ig_median||{},ok=R.yt_status&&!/нет доступа|ошибка/.test(R.yt_status),haveCurves=yt.some(r=>r.curve);
+  $('retLead').textContent=`Обновлено ${dm(R.updated)} в ${String(R.updated).slice(11,16)}. Instagram: ${n((R.instagram||[]).length)} роликов, YouTube: ${n(yt.length)} видео.`;
+  const best=[...(R.instagram||[])].filter(r=>r.skip_rate!=null).sort((a,b)=>a.skip_rate-b.skip_rate)[0];
+  $('retBoard').innerHTML=[['Skip в Instagram, медиана',pc(M.skip_rate),'<span class="d z">меньше — лучше</span>'],
+    ['Средний просмотр, медиана',M.avg_view_s!=null?String(M.avg_view_s).replace('.',',')+' с':'—',`<span class="d z">${pc(M.avg_view_pct)} длины ролика</span>`],
+    ['Лучший хук',best?pc(best.skip_rate):'—',best?`<span class="d up">${esc((best.title||'').slice(0,46))}</span>`:''],
+    ['Кривые YouTube',haveCurves?'есть':ok?'ждём':'закрыто',`<span class="d ${haveCurves?'up':ok?'z':'dn'}">${haveCurves?'по '+yt.filter(r=>r.curve).length+' видео':ok?'YouTube считает 2–3 дня':'нужен доступ'}</span>`]]
+    .map(([k,b,d])=>`<div class="tile"><div class="k">${k}</div><div class="big">${b}</div>${d}</div>`).join('');
+  const C=R.conclusions||{};
+  $('retNext').innerHTML=(C.next||[]).map((x,i)=>`<div class="li"><span class="m" style="background:var(--ink);color:#fff">${i+1}</span><span>${esc(x)}</span></div>`).join('')||'<div class="note">выводов пока нет</div>';
+  $('retWorks').innerHTML=(C.works||[]).map(x=>`<div class="li"><span class="m" style="background:#dcfae6;color:var(--green)">✓</span><span>${esc(x)}</span></div>`).join('')||'<div class="note">пока нечего сказать</div>';
+  $('retKills').innerHTML=(C.kills||[]).map(x=>`<div class="li"><span class="m" style="background:#fee4e2;color:var(--red)">!</span><span>${esc(x)}</span></div>`).join('')||'<div class="note">пока нечего сказать</div>';
+  $('retStatus').innerHTML=`YouTube Analytics: <span class="pill ${haveCurves?'ok':ok?'warn':'bad'}">${esc(R.yt_status||'нет данных')}</span>`+(R.md?` · подробно: <code>Соцсети/Аналитика/${esc(R.md)}</code>`:'');
+  let flt='all',sk='time',sd=-1,open=false;
+  const plats=['all','instagram','youtube'].filter(k=>k==='all'||rows.some(r=>r.p===k));
+  const paint=()=>{$('retSeg').innerHTML=plats.map(k=>`<button data-k="${k}" class="${k===flt?'on':''}">${k==='all'?'Все':PL[k][0]} (${(k==='all'?rows:rows.filter(r=>r.p===k)).length})</button>`).join('');
+    $('retSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{flt=b.dataset.k;open=false;paint()});
+    document.querySelectorAll('#p-ret th[data-k]').forEach(t=>{t.classList.toggle('sorted',t.dataset.k===sk);t.onclick=()=>{sd=t.dataset.k===sk?-sd:-1;sk=t.dataset.k;paint()}});
+    const arr=rows.filter(r=>flt==='all'||r.p===flt).sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==='string'||typeof y==='string'?String(x??'').localeCompare(String(y??'')):(x??-1)-(y??-1))*sd});
+    $('retT').innerHTML=(open?arr:arr.slice(0,20)).map((r,i)=>{const drop=r.drop?`на ${esc(r.drop.at)} −${String(r.drop.drop_pp).replace('.',',')} п.п. — ${esc(r.drop.what)}`:(r.p==='instagram'?'<span class="note">нет кривой в API</span>':`<span class="note">${esc(r.note||'—')}</span>`);
+      const sp=r.curve?spark(r.curve,(r.drops||[]).map(d=>({x0:d.from_s/(r.duration||1),x1:d.to_s/(r.duration||1)}))):'';
+      return `<tr><td class="n">${dm(r.time)}</td><td class="hide-m"><span class="dot" style="background:var(${PL[r.p][1]})"></span>${PL[r.p][0]}${r.fmt==='long'?' · длинное':''}</td>
+      <td style="min-width:190px"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc((r.title||'без подписи').slice(0,60))}</a>${r.hook?`<div class="note hide-m" style="margin:2px 0 0;font-size:12px">начало: «${esc(r.hook.slice(0,60))}»</div>`:''}</td>
+      <td class="n">${mmss(r.duration)}</td><td class="n ${cls(r,'k3')}">${pc(r.k3)}</td><td class="n ${cls(r,'kend')}">${pc(r.kend)}</td>
+      <td class="n ${cls(r,'skip_rate')}">${pc(r.skip)}</td><td class="n ${cls(r,'avg_view_pct')}">${pc(r.avg)}${r.avgS!=null?`<div class="note" style="margin:0">${String(r.avgS).replace('.',',')} с</div>`:''}</td>
+      <td style="min-width:180px;font-size:13px">${drop}</td><td data-i="${i}" class="spk">${sp||'<span class="note">—</span>'}</td></tr>`}).join('')||'<tr><td colspan="10" class="note">нет роликов</td></tr>';
+    const shown=open?arr:arr.slice(0,20);
+    $('retT').querySelectorAll('td.spk').forEach(td=>{const r=shown[+td.dataset.i];if(!r||!r.curve)return;
+      td.onpointermove=ev=>showTip(tipRows(r.title.slice(0,50),[['до 3 с',pc(r.k3)],['до конца',pc(r.kend)]],
+        (r.drops.length?'<b>Обрывы</b><br>'+r.drops.map(d=>`${esc(d.at)} −${String(d.drop_pp).replace('.',',')} п.п. — ${esc(d.what)}`).join('<br>'):'')+(r.rises.length?'<br><b>Пересматривают</b><br>'+r.rises.map(d=>`${esc(d.at)} +${String(d.rise_pp).replace('.',',')} п.п. — ${esc(d.what)}`).join('<br>'):'')),ev);
+      td.onpointerleave=hideTip});
+    $('retMore').innerHTML=arr.length>20?`<button class="more">${open?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'';const b=$('retMore').querySelector('.more');if(b)b.onclick=()=>{open=!open;paint()}};
+  paint();
+}
+
+function render(D){
+  const age=(Date.now()-Date.parse(D.updated))/6e4;
+  $('upd').innerHTML='Обновлено<br>'+esc(dm(D.updated)+' '+D.updated.slice(11))+(age>90?'<br><b style="color:var(--red,#d92d20)">данные старше '+Math.round(age/60)+' ч</b>':'')+'<br><button class="btn" id="hqRef" style="margin-top:6px;padding:4px 10px;font-size:12px">🔄 Обновить сейчас</button>';
+  $('hqRef').onclick=async()=>{const b=$('hqRef');b.disabled=true;try{await api('hq_refresh');b.textContent='⏳ Обновится за ~15 мин';toast('Принял — облако соберёт свежие цифры в ближайшие 15 минут, потом перезагрузи страницу')}catch(e){toast('Ошибка: '+e.message);b.disabled=false}};
+  const F=D.followers||{},H=D.followers_history||[];const prev=H.length>1?H[H.length-2]:{};const wk=H.find(h=>h.date>=iso(since(7)))||{};
+  const tot=o=>['instagram','youtube','telegram','facebook'].reduce((a,k)=>a+(typeof o[k]==='number'?o[k]:0),0);
+  const posts=D.posts||[];const reels=posts.filter(p=>p.platform==='youtube'||p.type==='REELS');
+  const v7=reels.filter(p=>Date.parse(p.time)>since(7)).reduce((a,p)=>a+(p.views||0),0);
+  const v14=reels.filter(p=>Date.parse(p.time)>since(14)&&Date.parse(p.time)<=since(7)).reduce((a,p)=>a+(p.views||0),0);
+  const S=D.site,B=D.bot||[];const wait=B.filter(b=>['sent','needs_edit','edit','changes'].includes(b.status));
+  const pub3=B.filter(b=>b.status==='published'&&Date.parse(b.at)>since(3)&&!['comments','engage'].includes(b.kind));
+  const A=(D.articles||[]).filter(a=>a.lang==='ru');const art7=A.filter(a=>a.date>=iso(since(7))).length;
+  const AN=D.analysis;const errs=D.errors||[];
+  const cloudOld=(D.cloud||[]).filter(c=>(Date.now()-Date.parse(c.when.replace(' ','T')+':00+05:00'))/36e5>26).length;
+
+  $('nav').innerHTML=PAGES.map(([k,t])=>{const b=k==='bot'&&wait.length?wait.length:0;
+    return `<a href="#${k}" data-p="${k}">${t}${b?`<span class="b">${b}</span>`:''}</a>`}).join('');
+  route();updateBadges&&setTimeout(updateBadges);
+
+  $('board').innerHTML=[
+    ['social','Подписчики всего',n(tot(F)),H.length>1?delta(tot(F),tot(prev))+' за день':'<span class="d z">история с 09.12</span>'],
+    ['reels','Просмотры роликов, 7 дней',n(v7),v14?delta(v7,v14)+' к прошлой неделе':'<span class="d z">Instagram + YouTube</span>'],
+    ['site','Визиты на сайт, 7 дней',S?n(S.week.visits):'—',S&&S.week.prev_visits?delta(S.week.visits,S.week.prev_visits)+' к прошлой неделе':`<span class="d z">${S?n(S.week.users)+' человек':'нет данных'}</span>`],
+    ['art','Статей за 7 дней',n(art7),`<span class="d z">всего ${n(A.length)} на русском</span>`],
+    ['bot','Вышло за 3 дня',n(pub3.length),'<span class="d z">ролики, статьи, посты</span>'],
+    ['bot','Ждёт твоего ОК',n(wait.length),wait.length?'<span class="d dn">загляни в бот</span>':'<span class="d up">всё разобрано</span>']
+  ].map(([p,k,b,d])=>`<a class="tile" href="#${p}"><div class="k">${k}</div><div class="big">${b}</div>${d}</a>`).join('');
+  $('boardVerdict').innerHTML=AN?`<p style="margin:0">${esc(AN.verdict)}</p>`:'<div class="note">аналитика ещё не написана</div>';
+  const li=b=>`<div class="r"><span>${KIND[b.kind]||'•'} ${esc(b.title)}</span><span class="pill">${dm(b.at)}</span></div>`;
+  list($('boardWait'),wait,li,{limit:5,empty:'ничего не ждёт — всё разобрано'});
+
+  /* соцсети */
+  const th7=posts.filter(p=>p.platform==='threads'&&Date.parse(p.time)>since(7));
+  $('plat').innerHTML=['instagram','youtube','telegram','facebook'].map(k=>`<div class="tile"><div class="k"><span class="dot" style="background:var(${PL[k][1]})"></span>${PL[k][0]}</div><div class="big">${n(F[k])}</div>${delta(F[k],prev[k])} за день · ${delta(F[k],wk[k])} за неделю</div>`).join('')
+    +`<div class="tile"><div class="k"><span class="dot" style="background:var(--th)"></span>Threads</div><div class="big">${n(th7.length)}</div><span class="d z">постов за 7 дней, ${n(th7.reduce((a,p)=>a+(p.replies||p.comments||0),0))} ответов</span></div>`;
+  const FK=['instagram','youtube','telegram'];
+  chart($('figFol'),FK.map(k=>({name:PL[k][0],c:PL[k][1],v:H.map(h=>h[k])})),{labels:H.map(h=>h.date),
+    tipFn:i=>tipRows(dm(H[i].date),FK.map(k=>[PL[k][0],n(H[i][k])+(i>0&&typeof H[i-1][k]==='number'&&typeof H[i][k]==='number'?` (${H[i][k]-H[i-1][k]>=0?'+':''}${H[i][k]-H[i-1][k]})`:''),PL[k][1]]))});
+  $('folLeg').innerHTML=FK.map(k=>`<span><span class="dot" style="background:var(${PL[k][1]})"></span>${PL[k][0]}</span>`).join('')+(H.length<3?'<span>· точки добавляются каждый день</span>':'');
+  const D14=dayList(14),VK=['instagram','youtube'];
+  const rv=(k,d)=>reels.filter(p=>p.platform===k&&iso(p.time)===d);
+  chart($('figViews'),VK.map(k=>({name:PL[k][0],c:PL[k][1],v:D14.map(d=>rv(k,d).reduce((a,p)=>a+(p.views||0),0))})),{bars:true,labels:D14,
+    tipFn:i=>{const all=VK.flatMap(k=>rv(k,D14[i])).sort((a,b)=>(b.views||0)-(a.views||0));
+      return tipRows(dm(D14[i])+' — по дню выхода',VK.map(k=>[PL[k][0],n(rv(k,D14[i]).reduce((a,p)=>a+(p.views||0),0)),PL[k][1]]),
+        all.length?all.slice(0,4).map(p=>`${esc((p.text||'без подписи').split('\n')[0].slice(0,42))} — ${n(p.views)}`).join('<br>'):'роликов не было')}});
+  $('viewsLeg').innerHTML=VK.map(k=>`<span><span class="dot" style="background:var(${PL[k][1]})"></span>${PL[k][0]}</span>`).join('')+'<span>· просмотры за всё время роликов, вышедших в этот день</span>';
+
+  /* сайт */
+  if(S){
+    $('siteBoard').innerHTML=[['Визиты, 7 дней',n(S.week.visits)],['Людей, 7 дней',n(S.week.users)],['Отказы',n(S.week.bounce)+'%'],['Время на сайте',`${Math.floor(S.week.duration/60)}:${String(S.week.duration%60).padStart(2,'0')}`]]
+      .map(([k,b])=>`<div class="tile"><div class="k">${k}</div><div class="big">${b}</div></div>`).join('');
+    const DS=S.daily_sources||[];const days=S.daily.map(r=>r.date);const sum=s=>DS.filter(r=>r.src===s).reduce((x,r)=>x+r.visits,0);
+    const srcNames=[...new Set(DS.map(r=>r.src))].sort((a,b)=>sum(b)-sum(a));
+    const top=srcNames.slice(0,5),cell=(d,s)=>(DS.find(r=>r.date===d&&r.src===s)||{}).visits||0;
+    const ser=top.map((s,i)=>({name:SRC[s]||s,c:SRCCOL[i],v:days.map(d=>cell(d,s))}));
+    if(srcNames.length>5)ser.push({name:'другое',c:'--s6',v:days.map(d=>srcNames.slice(5).reduce((a,s)=>a+cell(d,s),0))});
+    if(!srcNames.length)ser.push({name:'визиты',c:'--s1',v:S.daily.map(r=>r.visits)});
+    chart($('figSite'),ser,{bars:true,stack:true,labels:days,
+      tipFn:i=>tipRows(`${dm(days[i])} — ${n(S.daily[i].visits)} визитов`,ser.filter(s=>s.v[i]).map(s=>[s.name,n(s.v[i]),s.c]),`людей ${n(S.daily[i].users)} · просмотров страниц ${n(S.daily[i].views)}`)});
+    $('siteLeg').innerHTML=ser.map(s=>`<span><span class="dot" style="background:var(${s.c})"></span>${esc(s.name)}</span>`).join('');
+    const ms=Math.max(1,...S.sources.map(s=>s.visits));
+    list($('src'),S.sources,s=>{const i=top.indexOf(s.name);const c=i>=0?SRCCOL[i]:'--s6';return `<div style="padding:6px 0"><div class="r" style="border:0;padding:0"><span>${esc(SRC[s.name]||s.name)}</span><b>${n(s.visits)}</b></div><div class="bar"><i style="width:${s.visits/ms*100}%;background:var(${c})"></i></div></div>`},{limit:8});
+    list($('pages'),S.pages,p=>`<div class="r"><a href="https://formada.uz${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a><b>${n(p.visits)}</b></div>`);
+    list($('phr'),S.phrases,p=>`<div class="r"><span>${esc(p.q)}</span><b>${n(p.visits)}</b></div>`,{empty:'Метрика пока не видит поисковых фраз — поисковики их скрывают'});
+  } else ['figSite','src','pages','phr'].forEach(id=>$(id).innerHTML='<div class="note">Метрика недоступна в этом запуске</div>');
+
+  /* откуда заходят (10.12) */
+  renderTraffic(D);
+
+  /* ролики */
+  const all=[...posts].filter(p=>p.platform!=='threads'&&PL[p.platform]).map(p=>({...p,react:p.reactions??p.likes}));
+  let flt='all',sk='time',sd=-1,open=false;
+  const plats=['all',...['instagram','youtube','facebook'].filter(k=>all.some(p=>p.platform===k))];
+  const paintReels=()=>{$('reelSeg').innerHTML=plats.map(k=>`<button data-k="${k}" class="${k===flt?'on':''}">${k==='all'?'Все':PL[k][0]} (${(k==='all'?all:all.filter(p=>p.platform===k)).length})</button>`).join('');
+    $('reelSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{flt=b.dataset.k;open=false;paintReels()});
+    document.querySelectorAll('#p-reels th[data-k]').forEach(t=>{t.classList.toggle('sorted',t.dataset.k===sk);t.onclick=()=>{sd=t.dataset.k===sk?-sd:-1;sk=t.dataset.k;paintReels()}});
+    const arr=all.filter(p=>flt==='all'||p.platform===flt).sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==='string'||typeof y==='string'?String(x??'').localeCompare(String(y??'')):(x??-1)-(y??-1))*sd});
+    $('reels').innerHTML=(open?arr:arr.slice(0,15)).map(p=>`<tr><td class="n">${dm(p.time)}</td><td><span class="dot" style="background:var(${PL[p.platform][1]})"></span><span class="hide-m">${PL[p.platform][0]}</span></td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc((p.text||'без подписи').split('\n')[0].slice(0,64))}</a></td><td class="n">${n(p.views)}</td><td class="n hide-m">${n(p.reach)}</td><td class="n hide-m">${n(p.saved)}</td><td class="n hide-m">${n(p.shares)}</td><td class="n">${n(p.react)}</td><td class="n">${p.subs!=null?(p.subs>0?'+'+n(p.subs):'0'):(p.platform==='youtube'?'<span class="d z" title="YouTube считает подписки 2–3 дня">считается</span>':'—')}</td></tr>`).join('')||'<tr><td colspan="9" class="note">нет постов</td></tr>';
+    $('reelsMore').innerHTML=arr.length>15?`<button class="more">${open?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'';const b=$('reelsMore').querySelector('.more');if(b)b.onclick=()=>{open=!open;paintReels()}};
+  paintReels();
+
+  /* удержание (09.12): retention.py → hq_data.py → сюда */
+  renderRet(D.retention);
+
+  /* бот — живой список из formada-review, кнопки как в боте */
+  HQ=D.hq||{};renderBot(B,true);if(HQ.secret)refreshBot();
+  /* статьи */
+  const first=[...(D.articles||[]).map(a=>a.date)].filter(Boolean).sort()[0]||iso(since(29));const D30=dayList(30).filter(d=>d>=first);const byDay=d=>A.filter(a=>a.date===d);
+  const seg=p=>p.replace(/\/$/,'').split('/');
+  const PV={},PU={},EN={},ED={},PVD={};
+  if(S){(S.pv||[]).forEach(x=>{const q=seg(x.path);PV[q[1]+'/'+q[q.length-1]]=(PV[q[1]+'/'+q[q.length-1]]||0)+x.views;PU[q[1]+'/'+q[q.length-1]]=(PU[q[1]+'/'+q[q.length-1]]||0)+x.users});
+    (S.entries||[]).forEach(x=>{const q=seg(x.path),k=q[1]+'/'+q[q.length-1];EN[k]=(EN[k]||0)+x.visits;ED[k]=x.dur});
+    (S.pv_daily||[]).forEach(x=>{const q=seg(x.path),k=q[1]+'/'+q[q.length-1];(PVD[x.date]=PVD[x.date]||{})[k]=((PVD[x.date]||{})[k]||0)+x.views})}
+  const AL=(D.articles||[]).map(a=>{const k=a.lang+'/'+a.slug;return {...a,k,views:PV[k]||0,users:PU[k]||0,entries:EN[k]||0,dur:ED[k]}});
+  const AK=new Set(AL.map(a=>a.k));const byK=Object.fromEntries(AL.map(a=>[a.k,a]));
+  const totV=AL.reduce((x,a)=>x+a.views,0),read=AL.filter(a=>a.views>0).length,best=[...AL].sort((a,b)=>b.views-a.views)[0];
+  const url=a=>`https://formada.uz/${a.lang}/zhurnal/${esc(a.slug)}/`;
+  $('artBoard').innerHTML=S?[['Просмотров статей',n(totV),'за 30 дней'],['Прочитанных статей',`${n(read)} из ${n(AL.length)}`,`<span class="${read/Math.max(1,AL.length)<.3?'dn':'z'}">${Math.round(read/Math.max(1,AL.length)*100)}% хоть раз открыли</span>`],
+      ['Статей за 7 дней',n(art7),`всего ${n(A.length)} на русском`],['Лучшая статья',best&&best.views?n(best.views):'—',best&&best.views?`<a href="${url(best)}" target="_blank" rel="noopener">${esc(best.title.slice(0,48))}…</a>`:'пока нет']]
+    .map(([k,b,d])=>`<div class="tile"><div class="k">${k}</div><div class="big">${b}</div><span class="d z">${d}</span></div>`).join(''):'<div class="note">Метрика недоступна</div>';
+  const vday=d=>Object.entries(PVD[d]||{}).filter(([k])=>AK.has(k));
+  chart($('figArtV'),[{name:'просмотры',c:'--s2',v:D30.map(d=>vday(d).reduce((x,[,v])=>x+v,0))}],{bars:true,labels:D30,
+    tipFn:i=>{const e=vday(D30[i]).sort((a,b)=>b[1]-a[1]);return tipRows(dm(D30[i]),[['просмотров статей',n(e.reduce((x,[,v])=>x+v,0)),'--s2']],e.length?e.slice(0,4).map(([k,v])=>`${esc(byK[k].title.slice(0,44))} — ${n(v)}`).join('<br>'):'никто не читал')}});
+  let ak='views',ad=-1,aopen=false,alang='all';
+  const paintArt=()=>{$('artSeg').innerHTML=[['all','Все'],['ru','RU'],['uz','UZ'],['zero','Без просмотров']].map(([k,t])=>`<button data-k="${k}" class="${k===alang?'on':''}">${t}</button>`).join('');
+    $('artSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{alang=b.dataset.k;aopen=false;paintArt()});
+    document.querySelectorAll('#p-art th[data-k]').forEach(t=>{t.classList.toggle('sorted',t.dataset.k===ak);t.onclick=()=>{ad=t.dataset.k===ak?-ad:-1;ak=t.dataset.k;paintArt()}});
+    const arr=AL.filter(a=>alang==='all'||(alang==='zero'?!a.views:a.lang===alang)).sort((a,b)=>{const x=a[ak],y=b[ak];return (typeof x==='string'?String(x).localeCompare(String(y)):(x??-1)-(y??-1))*ad||b.date.localeCompare(a.date)});
+    $('artT').innerHTML=(aopen?arr:arr.slice(0,15)).map(a=>`<tr><td class="n">${dm(a.date)}</td><td><a href="${url(a)}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="pill">${a.lang.toUpperCase()}</span></td><td class="n"${a.views?'':' style="color:var(--red)"'}>${n(a.views)}</td><td class="n">${n(a.users)}</td><td class="n hide-m">${n(a.entries)}</td><td class="n hide-m">${a.dur!=null?Math.floor(a.dur/60)+':'+String(a.dur%60).padStart(2,'0'):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="note">нет статей</td></tr>';
+    $('artTMore').innerHTML=arr.length>15?`<button class="more">${aopen?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'';const b=$('artTMore').querySelector('.more');if(b)b.onclick=()=>{aopen=!aopen;paintArt()}};
+  paintArt();
+  const artLi=a=>{const v=PV['ru/'+a.slug]||0;return `<div class="r"><a href="https://formada.uz/ru/zhurnal/${esc(a.slug)}/" target="_blank" rel="noopener">${esc(a.title)}</a><span class="pill">${n(v)} просм. · ${dm(a.date)}</span></div>`};
+  const showArts=(arr,title,back)=>{$('artTitle').innerHTML=esc(title)+(back?' <button class="pill" id="artAll" style="border:0;cursor:pointer;margin-left:8px">все статьи →</button>':'');
+    if(back)$('artAll').onclick=()=>showArts(A,'Последние');list($('arts'),arr,artLi,{limit:10,empty:'в этот день статей не было'})};
+  chart($('figArt'),[{name:'статьи',c:'--acc',v:D30.map(d=>byDay(d).length)}],{bars:true,labels:D30,
+    tipFn:i=>{const a=byDay(D30[i]);return tipRows(dm(D30[i]),[['статей',n(a.length),'--acc'],['их просмотров',n(a.reduce((x,y)=>x+(PV['ru/'+y.slug]||0),0)),'--s2']],a.length?a.slice(0,3).map(x=>esc(x.title.slice(0,46))).join('<br>')+(a.length>3?`<br>и ещё ${a.length-3} — нажми`:''):'')},
+    onClick:i=>{showArts(byDay(D30[i]),'Статьи за '+dm(D30[i]),true);$('arts').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  $('artNote').textContent=`Всего: ${n(A.length)} на русском, ${n((D.articles||[]).filter(a=>a.lang==='uz').length)} на узбекском.`;
+  showArts(A,'Последние');
+
+  /* план */
+  const G=D.week_grid||[];const wd=(new Date().getDay()+6)%7;
+  $('week').innerHTML='<div class="h"></div><div class="h">9:00</div><div class="h">13:00</div><div class="h">19:00</div>'+G.map((r,i)=>`<div class="h">${DAYS[i]}</div>`+r.map(x=>`<div class="${i===wd?'today':''}">${esc(x)}</div>`).join('')).join('');
+  const C=D.comments||{};list($('comm'),(C.big_accounts||[]).slice().reverse(),r=>`<div class="r"><span>${dm(r.date)}</span><span>${Object.entries(r).filter(([k])=>k!=='date').map(([k,v])=>`${esc(k)} ${n(v)}`).join(' · ')}</span></div>`,{empty:'пока нет'});
+  $('comm').insertAdjacentHTML('beforeend',`<div class="note">Всего комментариев у больших: ${n(C.big_total)}</div>`);
+  list($('errs'),errs,e=>`<div class="r"><span>${esc(e)}</span><span class="pill warn">!</span></div>`,{empty:'ошибок нет — все источники ответили'});
+
+  /* облако */
+  CLOUD=D.cloud||[];ERRS=errs;renderCloud();
+  /* аналитика */
+  if(AN){$('anDate').textContent='Моё мнение по цифрам на '+dm(AN.date)+'. Обновляю каждое утро.';
+    $('anVerdict').innerHTML='<small>Главное</small>'+esc(AN.verdict);
+    $('anWorks').innerHTML=AN.works.map(x=>`<div class="li"><span class="m" style="background:#dcfae6;color:var(--green)">✓</span><span>${esc(x)}</span></div>`).join('');
+    $('anProblems').innerHTML=AN.problems.map(x=>`<div class="li"><span class="m" style="background:#fee4e2;color:var(--red)">!</span><span>${esc(x)}</span></div>`).join('');
+    AN_ACTIONS=AN.actions.slice().sort((a,b)=>a.priority-b.priority);renderActions();
+  } else $('anVerdict').textContent='Аналитика ещё не написана.';
+  $('taskGo').onclick=async()=>{const t=$('taskText').value.trim();if(!t)return;$('taskGo').disabled=true;
+    try{const k='task-'+Date.now();const j=await api('hq_hyp',{key:k,what:t,decision:'go',source:'azamat'});HYP[k]=j.item;$('taskText').value='';renderActions();toast('Беру в работу — облако начнёт в течение 30 минут, напишу в бот')}catch(e){toast('Ошибка: '+e.message)}$('taskGo').disabled=false};
+  if(!HQ.secret){$('taskGo').disabled=true;$('taskText').placeholder='кнопки появятся после обновления пульта'}
+  $('botRefresh').onclick=refreshBot;
+  clearInterval(botTimer);botTimer=setInterval(()=>{if(location.hash==='#bot'&&HQ.secret)refreshBot()},60000);
+}
+
+const go=async pw=>{$('msg').textContent='Открываю…';try{const D=await unlock(pw);if($('rem').checked){try{localStorage.setItem('fhq',pw)}catch(e){}}
+  $('gate').style.display='none';$('app').style.display='block';render(D)}
+  catch(e){console.error(e);$('msg').textContent='Пароль не подошёл или данные ещё не выложены.';try{localStorage.removeItem('fhq')}catch(_){}}};
+$('f').addEventListener('submit',e=>{e.preventDefault();go($('pw').value.trim())});
+let saved=null;try{saved=localStorage.getItem('fhq')}catch(e){}
+if(saved)go(saved);
+}
+</script>
+</body>
+</html>
